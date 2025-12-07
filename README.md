@@ -26,18 +26,6 @@ Projekt realizuje architekturę trójwarstwową z podziałem na strefy (Node Aff
 5. **`05-hpa.yaml`**:
    - Autoskaler dla frontendu (zakres 3-10 replik).
 
----
-
-## 📸 Weryfikacja (Punkt G)
-
-**(TU WSTAW ZRZUT EKRANU: Pody na różnych węzłach - kubectl get pods -o wide)**
-> *Potwierdzenie separacji węzłów.*
-
-**(TU WSTAW ZRZUT EKRANU: HPA pod obciążeniem - kubectl get hpa -w)**
-> *Potwierdzenie, że autoskaler zwiększa liczbę replik.*
-
----
-
 ## 💡 Część Nieobowiązkowa (Odpowiedzi)
 
 ### Pytanie 1: Czy można robić update przy włączonym HPA?
