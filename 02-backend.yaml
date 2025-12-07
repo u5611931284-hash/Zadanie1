@@ -1,0 +1,86 @@
+# --- MySQL Pod ---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-sql
+  namespace: backend
+  labels:
+    app: my-sql
+    role: db
+spec:
+  nodeSelector:
+    zone: data
+  containers:
+  - name: mysql
+    image: mysql:5.7
+    env:
+    - name: MYSQL_ROOT_PASSWORD
+      value: "rootpass"
+    resources:
+      requests:
+        cpu: "250m"
+        memory: "256Mi"
+      limits:              # <--- DODANO TO
+        cpu: "500m"
+        memory: "512Mi"
+    ports:
+    - containerPort: 3306
+---
+# --- MySQL Service ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-service
+  namespace: backend
+spec:
+  type: ClusterIP
+  selector:
+    app: my-sql
+  ports:
+    - port: 3306
+      targetPort: 3306
+---
+# --- Backend Deployment ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      nodeSelector:
+        zone: data
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:          # <--- I TO
+            cpu: "200m"
+            memory: "256Mi"
+        ports:
+        - containerPort: 80
+---
+# --- Backend Service ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+  namespace: backend
+spec:
+  type: ClusterIP
+  selector:
+    app: backend
+  ports:
+    - port: 80
+      targetPort: 80
